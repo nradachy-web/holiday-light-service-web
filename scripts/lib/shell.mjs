@@ -22,6 +22,7 @@ export function businessNode(ctx) {
     image: ctx.abs(ctx.og.default),
     logo: ctx.abs('/assets/icons/icon-512.png'),
     sameAs: [B.facebook],
+    parentOrganization: { '@type': 'Organization', name: 'Ace Outdoor Services, LLC', url: 'https://www.aceoutdoorservices.com/' },
     // A service-area business: region and country only. No street address or city is verified yet
     // (README launch checklist: add addressLocality once Aaron confirms the Business Profile city).
     address: { '@type': 'PostalAddress', addressRegion: 'MI', addressCountry: 'US' },

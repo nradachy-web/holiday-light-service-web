@@ -527,6 +527,15 @@ async function runManifest() {
     }
     out.push(entry);
   }
+  // Client-supplied logos. Ace Outdoor Services: file from Kyle Henson (Ace sales manager) by email
+  // 2026-11-27, white background removed by color-to-alpha (original kept in research/brand/, gitignored).
+  for (const name of ['ace-outdoor-services-logo']) {
+    const files = imageFilesFor(name);
+    const widths = Object.keys(files.webp).map(Number).sort((a, b) => a - b);
+    if (!widths.length) continue;
+    const meta = await sharp(path.join(IMG_OUT, `${name}-${widths.at(-1)}.webp`)).metadata();
+    out.push({ name, kind: 'logo', source: 'client-supplied', files: { webp: files.webp }, widths, width: meta.width, height: meta.height, alt: 'Ace Outdoor Services' });
+  }
   await fsp.writeFile(MANIFEST, JSON.stringify(out, null, 2) + '\n');
   log(`manifest: ${out.length} entries -> ${path.relative(ROOT, MANIFEST)}`);
 }

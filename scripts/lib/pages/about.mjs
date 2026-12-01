@@ -5,6 +5,7 @@ import { icon } from '../icons.mjs';
 import { statement } from '../blocks.mjs';
 import { closing } from '../sections.mjs';
 import { mediaHero } from '../pagekit.mjs';
+import { aceLogo } from '../layout.mjs';
 
 export default function aboutPages(ctx) {
   const A = ctx.content.copy.about;
@@ -60,7 +61,7 @@ function aboutBody(ctx, page, A) {
     <div class="ab-copy" data-reveal>
       <h2 id="story-title" class="h-quiet">Our story</h2>
       ${body.map((p) => `<p class="lead-body">${esc(p)}</p>`).join('')}
-      ${family ? `<p class="ab-family">${esc(family)}</p>` : ''}
+      ${family ? `<p class="ab-family">${aceLogo(ctx, 112, { alt: '' })}<span>${esc(family)}</span></p>` : ''}
     </div>
     ${figure('bucket-truck-roofline-install', { sizes: '(min-width: 1000px) 640px, 100vw', cls: 'comp-fig ab-fig ab-fig-a' }).replace('<figure ', '<figure data-reveal ')}
     ${figure('downtown-streetscape-daytime', { sizes: '(min-width: 1000px) 400px, 100vw', cls: 'comp-fig ab-fig ab-fig-b' }).replace('<figure ', '<figure data-reveal ')}

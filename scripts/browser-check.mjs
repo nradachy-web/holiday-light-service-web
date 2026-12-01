@@ -236,6 +236,11 @@ window.__qa = {
     const out = [];
     for (const img of document.querySelectorAll('img[src*="/assets/images/"]')) {
       if (!img.getClientRects().length || !img.offsetWidth) continue;
+      // Client logos are not photos: no frame, but still never shown past the pixels of the file chosen.
+      if (img.classList.contains('ace-logo')) {
+        if (img.complete && img.naturalWidth && img.offsetWidth > img.naturalWidth + 1) out.push(__qa.sel(img.parentElement) + ' logo shown at ' + img.offsetWidth + 'px from a ' + img.naturalWidth + 'px file');
+        continue;
+      }
       const frame = img.closest('.fit1x');
       if (!frame) {
         if (!img.closest('.closing-media,.ct-media,.sh-bg,.page-hero-media,.fq-bg,.text-hero-media,.pane')) out.push(__qa.sel(img.parentElement) + ' photo outside a .fit1x frame');

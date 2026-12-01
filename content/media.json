@@ -945,5 +945,25 @@
       "landing-commercial",
       "our-work"
     ]
+  },
+  {
+    "name": "ace-outdoor-services-logo",
+    "kind": "logo",
+    "source": "client-supplied",
+    "files": {
+      "webp": {
+        "120": "/assets/images/ace-outdoor-services-logo-120.webp",
+        "240": "/assets/images/ace-outdoor-services-logo-240.webp",
+        "480": "/assets/images/ace-outdoor-services-logo-480.webp"
+      }
+    },
+    "widths": [
+      120,
+      240,
+      480
+    ],
+    "width": 480,
+    "height": 244,
+    "alt": "Ace Outdoor Services"
   }
 ]

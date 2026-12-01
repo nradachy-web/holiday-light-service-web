@@ -23,6 +23,15 @@ const MORE = [
   ['Contact', '/contact/'],
 ];
 
+// Ace Outdoor Services logo (file from Kyle Henson, Ace sales manager, 2026-11-27). Ace's sales team
+// follows up on every request, so leads should recognize the name when Ace calls back.
+// Never a link: an outbound link would pull ad visitors off the estimate path.
+const ACE_RATIO = 383 / 754;
+export function aceLogo(ctx, w, { cls = '', eager = false, alt = 'Ace Outdoor Services' } = {}) {
+  const src = (n) => ctx.url(`/assets/images/ace-outdoor-services-logo-${n}.webp`);
+  return `<img class="ace-logo${cls ? ' ' + cls : ''}" src="${src(240)}" srcset="${src(120)} 120w, ${src(240)} 240w, ${src(480)} 480w" sizes="${w}px" width="${w}" height="${Math.round(w * ACE_RATIO)}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">`;
+}
+
 export function brand(ctx, cls = '') {
   return `<a class="brand${cls ? ' ' + cls : ''}" href="${ctx.url('/')}" aria-label="${B.name}, home">${wordmark()}</a>`;
 }
@@ -63,6 +72,7 @@ export function header(ctx, page) {
 <header class="site-header" data-header>
   <div class="hdr">
     ${brand(ctx)}
+    <span class="hdr-ace">${aceLogo(ctx, 60, { eager: true, alt: 'Part of Ace Outdoor Services' })}</span>
     <nav class="nav" aria-label="Main">${links}</nav>
     <div class="hdr-actions">
       <a class="hdr-phone${thanks ? ' hdr-phone-full' : ''}" href="${B.tel}" data-contact="phone" data-placement="header" aria-label="Call ${B.phone}"><span class="hdr-phone-ic">${icon('phone')}</span><span class="hdr-phone-num">${B.phone}</span></a>
@@ -92,6 +102,7 @@ export function footer(ctx, page) {
     <div class="f-top">
       <div class="f-brand">
         ${brand(ctx)}
+        <p class="f-family">${aceLogo(ctx, 92, { alt: '' })}<span>${esc(B.family)}</span></p>
         <p>${esc(copy.home.meta_description)}</p>
         <a class="f-phone" href="${B.tel}" data-contact="phone" data-placement="footer">${B.phone}</a>
         ${estimateLink(ctx, page, 'footer')}
@@ -107,7 +118,6 @@ export function footer(ctx, page) {
       <div class="f-counties">${area}</div>
     </div>
     <div class="f-base">
-      <p>${esc(B.family)}</p>
       <p>&copy; ${ctx.year} ${B.name}</p>
       <p><a href="${ctx.url('/privacy/')}">Privacy</a></p>
       <p class="f-credit"><a href="${B.creditUrl}">${esc(B.credit)}</a></p>

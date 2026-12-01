@@ -2,7 +2,7 @@
 import { esc, riseWords } from '../html.mjs';
 import { icon } from '../icons.mjs';
 import { STRINGS } from '../roofline.mjs';
-import { phoneLink } from '../layout.mjs';
+import { phoneLink, aceLogo } from '../layout.mjs';
 
 function textHero(ctx, { h1, text, actions, cls = '', after = '' }) {
   return `<section class="text-hero${cls ? ' ' + cls : ''}" aria-labelledby="page-title">
@@ -24,6 +24,7 @@ function thanksNext(ctx) {
   const steps = ctx.content.copy.contact.next_steps;
   return `<div class="ty-next" data-fade style="--d:520ms">
       <p class="ty-recap" data-request-recap hidden></p>
+      <div class="ty-ace">${aceLogo(ctx, 132, { eager: true })}<p><strong>Watch for a call or email from Ace Outdoor Services.</strong> Holiday Light Service is part of the Ace Outdoor Services family, and the Ace team will follow up on your request.</p></div>
       <h2 class="ty-h">What happens next</h2>
       <ol class="next">${steps.map(([t, p], i) => `<li><span class="next-n" aria-hidden="true">${i + 1}</span><div><h3>${esc(t)}</h3><p>${esc(p)}</p></div></li>`).join('')}</ol>
       <p class="ty-wait"><span class="ty-wait-k">While you wait</span><a class="tlink tlink-sm" href="${ctx.url('/guides/')}">Holiday lighting guides${icon('arrow')}</a><a class="tlink tlink-sm" href="${ctx.url('/our-work/')}">Our work${icon('arrow')}</a></p>

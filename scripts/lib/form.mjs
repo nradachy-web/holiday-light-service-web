@@ -5,6 +5,7 @@
 import { esc } from './html.mjs';
 import { icon } from './icons.mjs';
 import { BUSINESS as B } from './config.mjs';
+import { aceLogo } from './layout.mjs';
 
 export const LIGHTS = ['Roofline', 'Trees and shrubs', 'Entrance or sign', 'Building outline', 'Poles and lampposts', 'Bistro lights', 'Permanent lighting', 'Landscape lighting', 'Not sure yet'];
 export const PROPERTIES = ['Home', 'HOA or subdivision', 'Business', 'Downtown or municipality'];
@@ -107,6 +108,7 @@ export function quoteForm(ctx, page, { placement = 'hero', anchor = 'estimate', 
     <button class="btn btn-night q-submit" type="submit"${live ? '' : ' disabled data-preview-lock'}><span>Get my free estimate</span>${icon('arrow')}</button>
   </div>
   <p class="q-status" role="status" data-status></p>
+  <p class="q-ace">${aceLogo(ctx, 64, { alt: '' })}<span>Your request goes to our team at <strong>Ace Outdoor Services</strong>. Watch for a call or email from Ace.</span></p>
   <p class="sr-only" aria-live="polite" data-step-announce></p>
   ${live ? '' : `<noscript><p class="q-noscript">This preview form needs JavaScript. Call <a href="${B.tel}" data-contact="phone" data-placement="${esc(placement)}_noscript">${B.phone}</a> for your free estimate.</p></noscript>`}
   ${compact ? '' : `<p class="q-note">${esc(note)}</p>

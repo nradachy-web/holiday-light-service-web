@@ -21,7 +21,7 @@ export const LANDING_SETUP = {
     topic: 'Christmas light installation',
     anchor: 'Christmas lights',
     planning: 'Planning Christmas lights',
-    lights: ['Roofline'],
+    lights: ['Holiday lighting'],
     property: 'Home',
     deco: 'eave',
     og: 'home',

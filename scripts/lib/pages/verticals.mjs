@@ -15,7 +15,7 @@ import { processSteps, relatedGuide } from '../pagekit.mjs';
 export const VERTICAL_SETUP = {
   'downtowns-and-municipalities': {
     property: 'Downtown or municipality',
-    lights: ['Trees and shrubs', 'Poles and lampposts'],
+    lights: ['Holiday lighting'],
     film: 'downtown-wraps',
     band: 'town-aerial',
     comp: ['downtown-wrapped-trees-night', 'downtown-sidewalk-wraps', 'downtown-street-blue-hour', 'crew-bistro-install'],
@@ -23,7 +23,7 @@ export const VERTICAL_SETUP = {
   },
   'hoa-and-subdivision-entrances': {
     property: 'HOA or subdivision',
-    lights: ['Entrance or sign'],
+    lights: ['Holiday lighting'],
     // A common-area roofline, the whole pavilion at its own proportions (a panorama is never cropped);
     // the green entrance sits lower, paired with a lit home, so no slot near the top is all color.
     hero: ['pavilion-roofline-lights'],
@@ -33,7 +33,7 @@ export const VERTICAL_SETUP = {
   },
   'retail-and-shopping-centers': {
     property: 'Business',
-    lights: ['Building outline'],
+    lights: ['Holiday lighting'],
     hero: ['downtown-storefront-wraps'],
     focal: '50% 62%',
     deco: 'outline',
@@ -42,7 +42,7 @@ export const VERTICAL_SETUP = {
   },
   'offices-and-business-campuses': {
     property: 'Business',
-    lights: ['Entrance or sign'],
+    lights: ['Holiday lighting'],
     hero: ['commercial-building-lit-trees'],
     focal: '50% 38%',
     deco: 'outline',

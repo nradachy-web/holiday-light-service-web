@@ -17,7 +17,8 @@
   var PROPERTY_FOR = { 'Home': 'For a home', 'HOA or subdivision': 'For an HOA or entrance', 'Business': 'For a business', 'Downtown or municipality': 'For a downtown' };
   // Ad final URLs can preset the card: ?property=hoa&lights=roofline,trees
   var URL_PROPERTY = { home: 'Home', hoa: 'HOA or subdivision', business: 'Business', downtown: 'Downtown or municipality' };
-  var URL_LIGHTS = { roofline: 'Roofline', trees: 'Trees and shrubs', entrance: 'Entrance or sign', building: 'Building outline', poles: 'Poles and lampposts', bistro: 'Bistro lights', permanent: 'Permanent lighting', landscape: 'Landscape lighting', unsure: 'Not sure yet' };
+  // The old light types (roofline, trees, ...) still work in ad URLs and all mean holiday lighting now.
+  var URL_LIGHTS = { holiday: 'Holiday lighting', roofline: 'Holiday lighting', trees: 'Holiday lighting', entrance: 'Holiday lighting', building: 'Holiday lighting', poles: 'Holiday lighting', bistro: 'Holiday lighting', permanent: 'Permanent lighting', landscape: 'Landscape lighting', unsure: 'Not sure yet' };
   var RECAP_KEY = 'hls_request';
 
   function $$(sel, el) { return Array.prototype.slice.call((el || d).querySelectorAll(sel)); }

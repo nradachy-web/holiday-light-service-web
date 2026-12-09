@@ -699,13 +699,13 @@ async function main() {
         const f = document.querySelector('#estimate form[data-quote]');
         return {
           tag: (f.querySelector('[data-context-text]') || {}).textContent || '',
-          poles: !!f.querySelector('input[name="what_to_light"][value="Poles and lampposts"]:checked'),
+          poles: !!f.querySelector('input[name="what_to_light"][value="Holiday lighting"]:checked'),
           pill: (document.querySelector('[data-plan-pill][aria-pressed="true"]') || {}).textContent || '',
         };
       });
       formExtras.urlPreset = r;
       if (!/^HOA or entrance in /.test(r.tag)) fail('forms', `${where}: the card tag reads "${r.tag}", expected "HOA or entrance in ..."`);
-      if (!r.poles) fail('forms', `${where}: ?lights=poles did not check "Poles and lampposts"`);
+      if (!r.poles) fail('forms', `${where}: ?lights=poles did not check "Holiday lighting"`);
       if (r.pill && !/HOA/.test(r.pill)) fail('forms', `${where}: the "Planning for" pill shows "${r.pill}"`);
     } catch (e) { fail('forms', `${where}: exception ${e.message.split('\n')[0]}`); }
     finally { await ctx.close().catch(() => {}); }

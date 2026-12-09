@@ -7,7 +7,8 @@ import { icon } from './icons.mjs';
 import { BUSINESS as B } from './config.mjs';
 import { aceLogo } from './layout.mjs';
 
-export const LIGHTS = ['Roofline', 'Trees and shrubs', 'Entrance or sign', 'Building outline', 'Poles and lampposts', 'Bistro lights', 'Permanent lighting', 'Landscape lighting', 'Not sure yet'];
+// Four choices, per Ace (Aaron Whitener, 12/7): the longer list of light types confused people.
+export const LIGHTS = ['Holiday lighting', 'Permanent lighting', 'Landscape lighting', 'Not sure yet'];
 export const PROPERTIES = ['Home', 'HOA or subdivision', 'Business', 'Downtown or municipality'];
 export const PROPERTY_SHORT = { Home: 'Home', 'HOA or subdivision': 'HOA or entrance', Business: 'Business', 'Downtown or municipality': 'Downtown' };
 // Without a city the tag names the property type ("For a home"), with a house icon rather than a map pin.

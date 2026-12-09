@@ -14,11 +14,11 @@ import { closingPhoto } from './landings.mjs';
 // Hero slots carry warm white or neutral daylight work only (DESIGN.md photo rules). Low-resolution
 // photos (the 900px house) appear as one of a wide plus narrow pair, never stretched across a column.
 export const SERVICE_SETUP = {
-  'christmas-light-installation': { hero: { variant: 'frame', photos: ['roofline-large-home', 'evergreens-warm-white'] }, deco: 'eave', lights: ['Roofline'], property: 'Home', comp: ['bucket-truck-roofline-install', 'residential-multicolor-canopy'], nav: '/christmas-light-installation/' },
+  'christmas-light-installation': { hero: { variant: 'frame', photos: ['roofline-large-home', 'evergreens-warm-white'] }, deco: 'eave', lights: ['Holiday lighting'], property: 'Home', comp: ['bucket-truck-roofline-install', 'residential-multicolor-canopy'], nav: '/christmas-light-installation/' },
   // The residential roofline page leads with a home. The pavilion (a commercial roofline) moves down the page.
-  'roofline-christmas-lights': { hero: { variant: 'frame', photos: ['roofline-large-home', 'bucket-truck-roofline-install'] }, deco: 'eave', lights: ['Roofline'], property: 'Home', comp: ['pavilion-roofline-lights', 'evergreens-warm-white'], nav: '/christmas-light-installation/' },
+  'roofline-christmas-lights': { hero: { variant: 'frame', photos: ['roofline-large-home', 'bucket-truck-roofline-install'] }, deco: 'eave', lights: ['Holiday lighting'], property: 'Home', comp: ['pavilion-roofline-lights', 'evergreens-warm-white'], nav: '/christmas-light-installation/' },
   // Warm white canopy work up top; "Our own work" leads with the warm evergreens and one colored example.
-  'tree-and-shrub-lighting': { hero: { variant: 'frame', photos: ['commercial-building-lit-trees', 'downtown-sidewalk-wraps'] }, deco: 'eave', lights: ['Trees and shrubs'], property: 'Home', comp: ['evergreens-warm-white', 'residential-multicolor-canopy'], nav: '/christmas-light-installation/' },
+  'tree-and-shrub-lighting': { hero: { variant: 'frame', photos: ['commercial-building-lit-trees', 'downtown-sidewalk-wraps'] }, deco: 'eave', lights: ['Holiday lighting'], property: 'Home', comp: ['evergreens-warm-white', 'residential-multicolor-canopy'], nav: '/christmas-light-installation/' },
   'commercial-holiday-lighting': { hero: { variant: 'bleed', video: 'downtown-wraps' }, deco: 'outline', lights: [], property: 'Business', comp: ['downtown-wrapped-trees-night', 'commercial-building-lit-trees', 'downtown-sidewalk-wraps', 'crew-bistro-install'], nav: '/commercial-holiday-lighting/', og: 'commercial', plan: true },
   'permanent-lighting': { hero: { variant: 'frame', scene: true }, og: 'home', deco: 'track', lights: ['Permanent lighting'], property: 'Home', comp: [], nav: '/permanent-lighting/' },
   // No landscape lighting photos exist yet. The hero shows warm white property lighting at night,

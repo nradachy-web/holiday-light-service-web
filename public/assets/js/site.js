@@ -558,6 +558,11 @@
       payload.email = val('email');
       payload.botcheck = false;
       var fullName = payload.first_name + ' ' + payload.last_name;
+      // What the Modern Apex portal receives: the same strings for the pitch screen below and for
+      // the ledger copy after a confirmed send. ?apx_test=1 marks the row as a verification visit.
+      var ledgerFields = { name: fullName, email: payload.email, phone: payload.phone, message: [payload.what_to_light, prop, payload.company_name, payload.property_name, cityName, payload.address].filter(Boolean).join(' | ') };
+      if (/[?&]apx_test=1(&|$)/.test(w.location.search)) ledgerFields.isTest = true;
+      var sendRequest = function () {
       fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -568,7 +573,7 @@
           if (!r.ok || !r.j || r.j.success !== true) throw new Error('not accepted');
           try {
             if (w.apexAttribution && typeof w.apexAttribution.attach === 'function') {
-              w.apexAttribution.attach({ name: fullName, email: payload.email, phone: payload.phone, message: [payload.what_to_light, prop, payload.company_name, payload.property_name, cityName, payload.address].filter(Boolean).join(' | ') });
+              w.apexAttribution.attach(ledgerFields);
             }
           } catch (err) { /* attribution is additive only */ }
           // The thank-you page repeats the choices back (never name, phone or email).
@@ -597,6 +602,23 @@
           busy(false);
           setStatus('That did not go through. Your details are still here, so try again, or call <a href="' + TEL + '" data-contact="phone" data-placement="' + placement + '_error">' + PHONE + '</a>.', true);
         });
+      };
+      // Sales pitch screen (Modern Apex standard, 2026-12-18). A vendor pitch typed into the form
+      // goes to the portal, which holds it for Modern Apex: nothing is emailed to the office and no
+      // lead event or conversion fires. The sender lands on the same thank-you page. A real request,
+      // or any doubt at all (script not loaded, portal not answering), sends the normal way.
+      var held = null;
+      try {
+        if (w.apexAttribution && typeof w.apexAttribution.hold === 'function') held = w.apexAttribution.hold(ledgerFields);
+      } catch (err) { held = null; }
+      if (held && typeof held.then === 'function') {
+        held.then(function (v) {
+          if (v === true) { w.location.href = d.body.getAttribute('data-thanks') || '/thank-you/'; return; }
+          sendRequest();
+        }, sendRequest);
+      } else {
+        sendRequest();
+      }
     });
 
     urlPresets(form);
